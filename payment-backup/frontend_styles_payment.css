@@ -1,0 +1,615 @@
+/* ============================================================
+   Wanderly Pay Gateway — styles/payment.css
+   Realistic payment sheet UI: card flip, OTP, UPI, wallet
+   ============================================================ */
+
+/* ── layout ── */
+.wpay-wrap {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 0;
+  min-height: 520px;
+  background: #0d1224;
+  border-radius: 20px;
+  overflow: hidden;
+}
+.wpay-left {
+  padding: 28px 26px;
+  border-right: 1px solid rgba(255,255,255,.08);
+  overflow-y: auto;
+}
+.wpay-right {
+  padding: 28px 22px;
+  background: rgba(255,255,255,.025);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ── brand row ── */
+.wpay-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  font-size: .95rem;
+  font-weight: 800;
+  letter-spacing: -.01em;
+  color: #f4efe4;
+}
+.wpay-brand em { color: #ffb547; font-style: normal; }
+.wpay-secure {
+  margin-left: auto;
+  font-size: .72rem;
+  font-weight: 600;
+  color: #34d399;
+  background: rgba(52,211,153,.1);
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(52,211,153,.3);
+}
+
+/* ── method tabs ── */
+.wpay-tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  padding-bottom: 0;
+}
+.wpay-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  border: 0;
+  background: transparent;
+  color: #9aa3b8;
+  font: 700 .88rem 'Manrope', system-ui, sans-serif;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -1px;
+  transition: .2s;
+  border-radius: 8px 8px 0 0;
+}
+.wpay-tab:hover { color: #f4efe4; background: rgba(255,255,255,.04); }
+.wpay-tab.on { color: #ffb547; border-bottom-color: #ffb547; background: transparent; }
+
+/* ── panels ── */
+.wpay-panel.hidden { display: none; }
+
+/* ── animated credit card ── */
+.wpay-card-scene {
+  perspective: 900px;
+  margin: 0 auto 24px;
+  width: 300px;
+  height: 185px;
+}
+.wpay-card-flip {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform .7s cubic-bezier(.4, 0, .2, 1);
+}
+.wpay-card-flip.flipped { transform: rotateY(180deg); }
+
+.wpay-card {
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  padding: 20px 22px;
+  box-shadow: 0 20px 50px -12px rgba(0,0,0,.8);
+  overflow: hidden;
+  transition: background .6s;
+}
+.wpay-card.front {
+  background: linear-gradient(135deg, #1a2340 0%, #0d1224 100%);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.wpay-card.front::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 180px; height: 180px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.04);
+}
+.wpay-card.back {
+  background: linear-gradient(135deg, #1e2642 0%, #111828 100%);
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0;
+}
+
+/* Chip */
+.wpay-card-chip {
+  width: 38px; height: 28px;
+  border-radius: 5px;
+  background: linear-gradient(135deg, #d4a847, #b8903a);
+  position: relative;
+  margin-bottom: 12px;
+}
+.wpay-card-chip::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border-radius: 2px;
+  border: 1px solid rgba(0,0,0,.2);
+  background: linear-gradient(to right, rgba(0,0,0,.1) 1px, transparent 1px),
+              linear-gradient(to bottom, rgba(0,0,0,.1) 1px, transparent 1px);
+  background-size: 50% 50%;
+}
+
+/* Card number */
+.wpay-card-num {
+  font-family: 'Courier New', monospace;
+  font-size: 1.15rem;
+  letter-spacing: .18em;
+  color: rgba(255,255,255,.92);
+  margin-bottom: 10px;
+}
+
+/* Card bottom row */
+.wpay-card-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+}
+.wpay-card-label {
+  font-size: .58rem;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.5);
+  margin-bottom: 2px;
+}
+.wpay-card-name, .wpay-card-exp {
+  font-size: .82rem;
+  font-weight: 700;
+  color: rgba(255,255,255,.9);
+  letter-spacing: .05em;
+}
+.wpay-card-logo {
+  margin-left: auto;
+  width: 50px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+}
+.wpay-card-logo svg, .wpay-card-logo > * { width: 100%; }
+
+/* Back stripe */
+.wpay-card-stripe {
+  height: 48px;
+  background: rgba(0,0,0,.7);
+  margin-bottom: 20px;
+}
+
+/* CVV */
+.wpay-card-cvv-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 20px 20px;
+}
+.wpay-card-cvv-label {
+  font-size: .68rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.5);
+}
+.wpay-card-cvv-box {
+  flex: 1;
+  background: #fff;
+  color: #111;
+  border-radius: 4px;
+  padding: 6px 10px;
+  font-family: 'Courier New', monospace;
+  font-size: 1rem;
+  letter-spacing: .2em;
+  text-align: right;
+}
+.back-logo {
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
+  width: 44px;
+}
+
+/* ── form fields ── */
+.wpay-field {
+  margin-bottom: 14px;
+}
+.wpay-field label {
+  display: block;
+  font-size: .76rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #9aa3b8;
+  margin-bottom: 6px;
+}
+.wpay-field input, .wpay-field select {
+  width: 100%;
+  background: rgba(255,255,255,.06);
+  border: 1.5px solid rgba(255,255,255,.1);
+  border-radius: 10px;
+  padding: 12px 14px;
+  color: #f4efe4;
+  font: 600 .95rem 'Manrope', system-ui, sans-serif;
+  outline: none;
+  transition: border-color .2s, background .2s;
+  box-sizing: border-box;
+}
+.wpay-field input:focus {
+  border-color: #ffb547;
+  background: rgba(255,181,71,.06);
+}
+.wpay-field input::placeholder { color: #4a5368; }
+.wpay-row2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.wpay-input-wrap { position: relative; }
+.wpay-input-wrap input { padding-right: 70px; }
+.wpay-net-badge {
+  position: absolute;
+  right: 10px; top: 50%;
+  transform: translateY(-50%);
+  width: 44px; height: 28px;
+  display: flex; align-items: center;
+}
+.wpay-net-badge svg { width: 100%; }
+
+.wpay-hint {
+  font-size: .72rem;
+  color: #6b7280;
+  margin-top: 4px;
+}
+.wpay-err {
+  color: #fb7185;
+  font-size: .85rem;
+  min-height: 1.2em;
+  margin-bottom: 8px;
+}
+
+/* ── pay button ── */
+.wpay-pay-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px 24px;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #ffb547, #ff9a1e);
+  color: #1a1206;
+  font: 800 1rem 'Manrope', system-ui, sans-serif;
+  cursor: pointer;
+  transition: transform .2s, box-shadow .2s, opacity .2s;
+  box-shadow: 0 8px 24px rgba(255,181,71,.35);
+  margin-top: 4px;
+}
+.wpay-pay-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(255,181,71,.45);
+}
+.wpay-pay-btn:active:not(:disabled) { transform: translateY(0); }
+.wpay-pay-btn:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+.wpay-pay-btn.retry {
+  background: linear-gradient(135deg, #fb7185, #e11d48);
+  box-shadow: 0 8px 24px rgba(251,113,133,.35);
+  color: #fff;
+}
+
+/* ── verify btn inside input ── */
+.wpay-verify-btn {
+  position: absolute;
+  right: 8px; top: 50%;
+  transform: translateY(-50%);
+  padding: 6px 12px;
+  border: 1px solid rgba(94,234,212,.4);
+  border-radius: 8px;
+  background: rgba(94,234,212,.1);
+  color: #5eead4;
+  font: 700 .78rem 'Manrope', system-ui, sans-serif;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: .2s;
+}
+.wpay-verify-btn:hover { background: rgba(94,234,212,.2); }
+
+/* ── UPI ── */
+.wpay-upi-tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+.wpay-utab {
+  flex: 1;
+  padding: 9px 10px;
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 8px;
+  background: rgba(255,255,255,.04);
+  color: #9aa3b8;
+  font: 700 .82rem 'Manrope', system-ui, sans-serif;
+  cursor: pointer;
+  transition: .2s;
+}
+.wpay-utab.on { border-color: #ffb547; color: #ffb547; background: rgba(255,181,71,.08); }
+.wpay-utab:hover:not(.on) { border-color: rgba(255,255,255,.25); color: #f4efe4; }
+
+#upanel-id, #upanel-qr, #upanel-app { transition: .2s; }
+
+.wpay-vpa-status {
+  font-size: .88rem;
+  font-weight: 700;
+  min-height: 1.4em;
+  margin-bottom: 10px;
+}
+.wpay-vpa-status.ok   { color: #34d399; }
+.wpay-vpa-status.bad  { color: #fb7185; }
+.wpay-vpa-status.loading { color: #9aa3b8; }
+
+.wpay-qr-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+}
+.wpay-qr-wrap svg { border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.4); }
+.wpay-qr-label { font-size: .82rem; color: #9aa3b8; }
+.wpay-qr-amount { font-weight: 800; font-size: 1.1rem; color: #ffb547; }
+.wpay-qr-apps { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.wpay-qr-apps span { font-size: .82rem; color: #9aa3b8; }
+
+.wpay-app-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 14px 0;
+}
+.wpay-app-btn {
+  padding: 14px 10px;
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 12px;
+  background: rgba(255,255,255,.04);
+  color: #f4efe4;
+  font: 700 .88rem 'Manrope', system-ui, sans-serif;
+  cursor: pointer;
+  transition: .2s;
+}
+.wpay-app-btn:hover { border-color: #ffb547; background: rgba(255,181,71,.08); }
+
+/* ── Wallet ── */
+.wpay-wallet-card {
+  background: linear-gradient(135deg, rgba(255,181,71,.14), rgba(94,234,212,.08));
+  border: 1px solid rgba(255,181,71,.3);
+  border-radius: 16px;
+  padding: 22px;
+  margin-bottom: 16px;
+}
+.wpay-wallet-bal-label {
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: #9aa3b8;
+  margin-bottom: 6px;
+}
+.wpay-wallet-bal {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #ffd98a;
+  margin-bottom: 6px;
+}
+.wpay-wallet-note { font-size: .85rem; color: #9aa3b8; }
+
+/* ── Order summary (right panel) ── */
+.wpay-order-title {
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: #5eead4;
+  margin-bottom: 4px;
+}
+.wpay-order-hotel-name {
+  font-weight: 800;
+  font-size: 1.05rem;
+  color: #f4efe4;
+  margin-bottom: 2px;
+}
+.wpay-order-hotel-dest { font-size: .85rem; color: #9aa3b8; margin-bottom: 12px; }
+.wpay-order-rows { display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.wpay-order-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: .88rem;
+  color: #9aa3b8;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed rgba(255,255,255,.07);
+}
+.wpay-order-row b { color: #f4efe4; }
+.wpay-order-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-top: 4px;
+  padding-top: 10px;
+  border-top: 2px solid rgba(255,181,71,.3);
+  font-weight: 800;
+  color: #f4efe4;
+}
+.wpay-total-amt {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.5rem;
+  color: #ffd98a;
+}
+.wpay-safe {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: .72rem;
+  color: #6b7280;
+  margin-top: 4px;
+}
+
+/* ── Processing ── */
+.wpay-processing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  gap: 14px;
+  text-align: center;
+  padding: 40px 20px;
+}
+.wpay-spinner {
+  width: 60px; height: 60px;
+  border-radius: 50%;
+  border: 4px solid rgba(255,255,255,.1);
+  border-top-color: #ffb547;
+  border-right-color: #5eead4;
+  animation: wpspin .9s linear infinite;
+}
+@keyframes wpspin { to { transform: rotate(360deg); } }
+
+.wpay-upi-anim {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 2.4rem;
+}
+.wpay-upi-wave {
+  width: 50px; height: 3px;
+  background: linear-gradient(90deg, #ffb547, #5eead4);
+  border-radius: 2px;
+  animation: waveMove 1.2s ease-in-out infinite alternate;
+}
+@keyframes waveMove { from { transform: scaleX(.4); } to { transform: scaleX(1); } }
+
+.wpay-progress-bar {
+  width: 220px; height: 4px;
+  border-radius: 2px;
+  background: rgba(255,255,255,.08);
+  overflow: hidden;
+  margin-top: 8px;
+}
+.wpay-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #ffb547, #5eead4);
+  border-radius: 2px;
+  animation: wprogress 2s ease-in-out infinite;
+}
+@keyframes wprogress {
+  0%   { width: 0; margin-left: 0; }
+  50%  { width: 60%; margin-left: 20%; }
+  100% { width: 0; margin-left: 100%; }
+}
+
+/* ── OTP screen ── */
+.wpay-otp-screen {
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 20px;
+}
+.wpay-otp-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  background: rgba(255,255,255,.04);
+  border-radius: 14px;
+  margin-bottom: 24px;
+  border: 1px solid rgba(255,255,255,.08);
+}
+.wpay-otp-bank-logo { font-size: 2rem; }
+.wpay-otp-bank-name { font-weight: 800; color: #f4efe4; }
+.wpay-otp-network { font-size: .82rem; color: #9aa3b8; }
+.wpay-otp-body { text-align: center; }
+.wpay-otp-icon { font-size: 2.4rem; margin-bottom: 10px; }
+.wpay-otp-body h3 { margin-bottom: 8px; font-size: 1.4rem; }
+.wpay-otp-inputs {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin: 24px 0;
+}
+.wpay-otp-box {
+  width: 48px; height: 56px;
+  border-radius: 10px;
+  border: 2px solid rgba(255,255,255,.1);
+  background: rgba(255,255,255,.06);
+  color: #f4efe4;
+  font: 800 1.4rem 'Manrope', system-ui, sans-serif;
+  text-align: center;
+  outline: none;
+  transition: .2s;
+  caret-color: #ffb547;
+}
+.wpay-otp-box:focus { border-color: #ffb547; background: rgba(255,181,71,.08); }
+.wpay-otp-timer { font-size: .82rem; color: #9aa3b8; margin-bottom: 12px; }
+.wpay-link-btn {
+  background: transparent;
+  border: 0;
+  color: #5eead4;
+  font: 600 .88rem 'Manrope', system-ui, sans-serif;
+  cursor: pointer;
+  margin-top: 10px;
+  text-decoration: underline;
+  display: block;
+  width: 100%;
+}
+
+/* ── Result screens ── */
+.wpay-result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  gap: 12px;
+  text-align: center;
+  padding: 40px 20px;
+}
+.wpay-result h2 { margin: 0; font-size: 1.8rem; }
+.wpay-result.success h2 { color: #34d399; }
+.wpay-result.failed h2  { color: #fb7185; }
+.wpay-result-icon { margin-bottom: 8px; }
+.wpay-result-icon svg circle { animation: wpcircle .5s ease-out forwards; stroke-dasharray: 240; stroke-dashoffset: 240; }
+@keyframes wpcircle { to { stroke-dashoffset: 0; } }
+.wpay-result-pid { font-size: .82rem; color: #9aa3b8; }
+.wpay-result-pid code { color: #5eead4; font-size: .9rem; }
+.wpay-muted { color: #9aa3b8; font-size: .9rem; margin: 0; }
+
+/* ── drawCheck animation ── */
+@keyframes drawCheck { to { stroke-dashoffset: 0; } }
+
+/* ── hidden util ── */
+.hidden { display: none !important; }
+
+/* ── responsive ── */
+@media (max-width: 700px) {
+  .wpay-wrap { grid-template-columns: 1fr; }
+  .wpay-right { border-top: 1px solid rgba(255,255,255,.08); }
+  .wpay-card-scene { width: 260px; height: 160px; }
+  .wpay-card-num { font-size: 1rem; }
+  .wpay-otp-box { width: 40px; height: 48px; font-size: 1.2rem; }
+}

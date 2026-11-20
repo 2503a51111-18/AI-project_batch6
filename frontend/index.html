@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wanderly — Tours, Trip Plans & Hotels</title>
+  <meta name="description" content="Wanderly: explore 45 destinations, plan multi-stop trips on a live map, book hotels and track every receipt.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500;1,9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/leaflet/leaflet.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles/payment.css">
+  <link rel="stylesheet" href="styles/maps.css">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a href="#/" class="brand" aria-label="Wanderly home">
+      <span class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40">
+          <circle cx="20" cy="20" r="18.5" class="lg-ring"/>
+          <path d="M20 7 L24.5 20 L20 33 L15.5 20 Z" class="lg-needle"/>
+          <path d="M20 7 L24.5 20 L15.5 20 Z" class="lg-north"/>
+          <circle cx="20" cy="20" r="2.4" class="lg-dot"/>
+        </svg>
+      </span>
+      <span class="brand-word">Wander<em>ly</em></span>
+    </a>
+    <nav class="nav">
+      <a href="#/explore" data-nav="explore">Explore</a>
+      <a href="#/planner" data-nav="planner">Trip Planner</a>
+      <a href="#/analytics" data-nav="analytics">Analytics</a>
+    </nav>
+    <a href="#/analytics/trips" class="passport" id="passport" title="Trips you have booked">
+      <span class="passport-ico">🛂</span>
+      <span>Trips booked</span>
+      <b id="trip-count">0</b>
+    </a>
+    <div class="wallet">
+      <span class="wallet-label">Wallet</span>
+      <b id="wallet-amt">₹0</b>
+      <button id="topup-btn" class="btn small">+ Top up</button>
+    </div>
+  </header>
+
+  <main id="app"></main>
+
+  <footer class="footer">
+    <div class="footer-brand">
+      <span class="brand"><span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18.5" class="lg-ring"/><path d="M20 7 L24.5 20 L20 33 L15.5 20 Z" class="lg-needle"/><path d="M20 7 L24.5 20 L15.5 20 Z" class="lg-north"/><circle cx="20" cy="20" r="2.4" class="lg-dot"/></svg></span><span class="brand-word">Wander<em>ly</em></span></span>
+      <p>Payments on this site are simulated, so no real charges are made.</p>
+    </div>
+    <div class="footer-links">
+      <button class="link-btn" id="credits-btn">Photo credits</button>
+      <span class="muted">© Wanderly · Prices in INR</span>
+    </div>
+  </footer>
+
+  <script src="assets/globe.bundle.js"></script>
+  <script src="assets/leaflet/leaflet.js"></script>
+  <script src="src/data.js"></script>
+  <script src="src/media.js"></script>
+  <script src="src/routes.js"></script>
+  <script src="src/payment.js"></script>
+  <script src="src/map-enhancements.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>

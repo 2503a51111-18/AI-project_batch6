@@ -1,0 +1,49 @@
+/* Scoped to enhanced Leaflet instances; load after styles.css. */
+.wm-map { isolation: isolate; outline-offset: 3px; }
+.wm-map .wm-kit { display: flex; flex-direction: column; overflow: hidden; border: 1px solid rgba(94,234,212,.28); border-radius: 12px; box-shadow: 0 8px 24px #0005; }
+.wm-map .wm-button { display: flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 12px; border: 0; border-radius: 0; background: #101827; color: #f4efe4; font: 700 11px var(--sans,system-ui); cursor: pointer; text-align: left; }
+.wm-map .wm-button + .wm-button { border-top: 1px solid #ffffff14; }
+.wm-map .wm-button:hover { background: #1d3040; color: #5eead4; }
+.wm-map .wm-button:focus-visible, .wm-map .leaflet-control a:focus-visible { outline: 2px solid #5eead4; outline-offset: -3px; }
+.wm-map .wm-button:disabled { color: #8490a3; cursor: not-allowed; }
+.wm-map .wm-glyph { width: 18px; font: 22px/1 system-ui; text-align: center; color: #5eead4; }
+.wm-map .wm-fieldnote { max-width: min(310px,calc(100vw - 52px)); padding: 10px 12px; border: 1px solid #ffffff20; border-left: 2px solid #ffb547; border-radius: 4px 12px 12px 4px; background: rgba(10,17,29,.94); color: #f4efe4; box-shadow: 0 8px 26px #0004; }
+.wm-map .wm-brand { display: flex; gap: 9px; align-items: center; font: 700 13px var(--display,Georgia); }
+.wm-map .wm-brand em { margin-left: 4px; color: #aebbd0; font: 600 9px var(--sans,system-ui); text-transform: uppercase; letter-spacing: .12em; }
+.wm-map .wm-compass { color: #ffb547; font: 800 11px var(--sans,system-ui); }
+.wm-map .wm-legend { display: grid; gap: 4px; margin-top: 6px; color: #cbd4df; font: 600 10px/1.4 var(--sans,system-ui); }
+.wm-map .wm-legend span { display: flex; align-items: center; gap: 7px; }
+.wm-map .wm-legend i { display: inline-block; width: 19px; border-top: 2px solid #5eead4; }
+.wm-map .wm-legend .wm-key-air { border-color: #ffb547; border-top-style: dotted; }
+.wm-map .wm-legend .wm-key-link { border-color: #ffb547; border-top-style: dashed; }
+.wm-map .wm-legend .wm-key-point { width: 6px; height: 6px; border: 1px solid #ffb547; border-radius: 50%; background: #ff7a59; }
+.wm-map .wm-status { margin-top: 7px; max-width: 245px; padding-top: 6px; border-top: 1px solid #ffffff20; color: #5eead4; font: 600 10px/1.5 var(--sans,system-ui); }
+.wm-map .wm-status[data-state="error"] { color: #ffd98a; }
+.wm-map .leaflet-control-zoom { overflow: hidden; border: 1px solid #ffffff25; border-radius: 12px; }
+.wm-map .leaflet-control-zoom a { width: 40px; height: 38px; line-height: 38px; }
+.wm-map .leaflet-control-layers label { flex-direction: row; align-items: center; gap: 6px; min-height: 32px; }
+.wm-map .leaflet-control-layers input { margin: 0; }
+.wm-map .wm-route { stroke-linecap: round; stroke-linejoin: round; }
+.wm-map .wm-route.route-road { animation: wm-road-arrive 1.6s ease-out both; filter: drop-shadow(0 0 4px #5eead470); }
+.wm-map .wm-route.route-air { stroke-dasharray: .016 .024; animation: wm-flight-flow 10s linear infinite; filter: drop-shadow(0 0 3px #ffb54770); }
+.wm-map .wm-route.wm-connection { stroke-dasharray: 6 8; animation: wm-stop-flow 18s linear infinite; }
+@keyframes wm-road-arrive { from { stroke-dasharray: 1 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1 1; stroke-dashoffset: 0; } }
+@keyframes wm-flight-flow { to { stroke-dashoffset: -.4; } }
+@keyframes wm-stop-flow { to { stroke-dashoffset: -140; } }
+body > .wm-map.wm-expanded { position: fixed !important; inset: 0 !important; width: 100% !important; height: 100% !important; height: 100dvh !important; margin: 0 !important; border: 0 !important; border-radius: 0 !important; z-index: 10000 !important; }
+.wm-expanded .leaflet-top { top: env(safe-area-inset-top,0px); }
+.wm-expanded .leaflet-bottom { bottom: env(safe-area-inset-bottom,0px); }
+@media (max-width: 600px) {
+  .wm-map .wm-button { width: 42px; padding: 0; justify-content: center; min-height: 42px; }
+  .wm-map .wm-button-label { display: none; }
+  .wm-map .wm-fieldnote { padding: 7px 9px; max-width: calc(100vw - 100px); }
+  .wm-map .wm-brand em { display: none; }
+  .wm-map .wm-brand { font-size: 11px; }
+  .wm-map .wm-legend { font-size: 9px; }
+  .wm-map .leaflet-control-attribution { max-width: 165px; font-size: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wm-map .wm-route, .wm-map .route-road, .wm-map .route-air { animation: none !important; stroke-dashoffset: 0 !important; }
+  .wm-map .route-road { stroke-dasharray: none !important; }
+  .wm-map .leaflet-zoom-animated { transition: none !important; }
+}

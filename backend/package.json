@@ -1,0 +1,17 @@
+{
+  "name": "build-tools",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "esbuild": "^0.24.0",
+    "leaflet": "^1.9.4",
+    "three": "^0.160.0"
+  }
+}
