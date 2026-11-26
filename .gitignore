@@ -16,3 +16,8 @@ yarn-error.log*
 .DS_Store
 Thumbs.db
 .sudo_as_admin_successful
+
+# Large presentation & document files (upload manually)
+*.pptx
+*.docx
+*.pdf
